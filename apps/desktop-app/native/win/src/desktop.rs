@@ -293,7 +293,7 @@ pub fn window_at(x: f64, y: f64, ignore: &[String]) -> Value {
         let root = unsafe { GetAncestor(hit, GA_ROOT) };
         let root = if root.is_null() { hit } else { root };
         if !ignore.contains(&id_of(root)) {
-            return json!({ "id": id_of(root), "pid": pid_of(root) });
+            return json!({ "windowId": id_of(root), "pid": pid_of(root) });
         }
     }
     for hwnd in top_level_windows() {
@@ -301,7 +301,7 @@ pub fn window_at(x: f64, y: f64, ignore: &[String]) -> Value {
             continue;
         }
         if contains(&bounds_of(hwnd), x, y) {
-            return json!({ "id": id_of(hwnd), "pid": pid_of(hwnd) });
+            return json!({ "windowId": id_of(hwnd), "pid": pid_of(hwnd) });
         }
     }
     json!({})

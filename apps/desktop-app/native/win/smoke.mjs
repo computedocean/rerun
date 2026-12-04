@@ -20,28 +20,31 @@ const check = (ok, what) => {
     if (!ok) failures.push(what)
 }
 
-const helper = spawn(helperPath, [String(process.pid)], { stdio: ['pipe', 'pipe', 'inherit'] })
+const helper = spawn(helperPath, [String(process.pid)], { stdio: ['pipe', 'pipe', 'inherit'], env: { ...process.env, RERUN_SCREEN_TRACE: '1' } })
+helper.on('exit', (code, signal) => console.log(`helper exited: ${code ?? signal}`))
 const pending = new Map()
 const humans = []
 let nextId = 1
+let inFlight = 'nothing'
 let ready
 const started = new Promise(done => (ready = done))
 createInterface({ input: helper.stdout }).on('line', line => {
     const message = JSON.parse(line)
     if (message.event === 'ready') return ready()
-    if (message.event === 'human') return humans.push(message.kind)
+    if (message.event === 'human') return humans.push({ kind: message.kind, during: inFlight })
     pending.get(message.id)?.(message)
     pending.delete(message.id)
 })
 const request = (cmd, fields = {}) =>
     new Promise((done, fail) => {
         const id = nextId++
+        inFlight = cmd
         const timer = setTimeout(() => fail(new Error(`no answer to ${cmd}`)), 15_000)
         pending.set(id, message => {
             clearTimeout(timer)
             message.ok ? done(message) : fail(new Error(`${cmd}: ${message.error}`))
         })
-        helper.stdin.write(`${JSON.stringify({ id, cmd, ...fields })}\n`)
+        helper.stdin.write(`${JSON.stringify({ ...fields, id, cmd })}\n`)
     })
 
 async function waitForWindow(match, what) {
@@ -78,10 +81,10 @@ try {
     check(!pad.elevated, 'Notepad is not seen as run as administrator')
 
     await request('watch', { on: true })
-    await request('raise', { id: pad.id, pid: pad.pid, title: pad.title, x: pad.x, y: pad.y })
+    await request('raise', { windowId: pad.id, pid: pad.pid, title: pad.title, x: pad.x, y: pad.y })
     const center = { x: pad.x + pad.width / 2, y: pad.y + pad.height / 2 }
     const hit = await request('windowAt', center)
-    check(hit.id === pad.id, `windowAt the centre is Notepad (${hit.id})`)
+    check(hit.windowId === pad.id, `windowAt the centre is Notepad (${hit.windowId})`)
     await request('click', { ...center, button: 'left', double: false })
     const cursor = await request('cursor')
     check(Math.abs(cursor.x - center.x) <= 2 && Math.abs(cursor.y - center.y) <= 2, `the click landed where asked (${cursor.x},${cursor.y})`)
@@ -93,7 +96,7 @@ try {
     check(clipboard === TYPED, `typed text read back: ${JSON.stringify(clipboard)}`)
     await request('scroll', { ...center, dx: 0, dy: -3 })
     await sleep(400)
-    check(humans.length === 0, `the watch ignored the helper's own events (${humans.length} human events)`)
+    check(humans.length === 0, `the watch took none of the helper's own input for the person's (${humans.map(event => `${event.kind} during ${event.during}`).join(', ') || 'none'})`)
     await request('watch', { on: false })
 
     const padFile = join(dir, 'notepad.bgra')

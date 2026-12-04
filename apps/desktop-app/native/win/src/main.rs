@@ -37,20 +37,38 @@ fn main() {
         let Ok(line) = line else { break };
         let Ok(serde_json::Value::Object(request)) = serde_json::from_str::<serde_json::Value>(&line) else { continue };
         let id = request.get("id").cloned().unwrap_or(serde_json::Value::Null);
+        trace(&format!("{} {}", id, request.get("cmd").and_then(|cmd| cmd.as_str()).unwrap_or("")));
         let mut answer = match handle(&request, parent_pid) {
             Ok(serde_json::Value::Object(fields)) => fields,
             Ok(_) => serde_json::Map::new(),
             Err(message) => {
+                trace(&format!("{id} failed: {message}"));
                 send(&serde_json::json!({ "id": id, "ok": false, "error": message }));
                 continue;
             }
         };
+        trace(&format!("{id} answered"));
         answer.insert("id".into(), id);
         answer.insert("ok".into(), true.into());
         send(&serde_json::Value::Object(answer));
     }
     // Stdin closed: the app is gone.
     std::process::exit(0);
+}
+
+// RERUN_SCREEN_TRACE=1 writes each request and each input the watch takes for the person's on stderr, for a run on a
+// machine nobody can watch (the smoke test of the CI).
+#[cfg(windows)]
+pub fn tracing() -> bool {
+    static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *ON.get_or_init(|| std::env::var_os("RERUN_SCREEN_TRACE").is_some())
+}
+
+#[cfg(windows)]
+pub fn trace(what: &str) {
+    if tracing() {
+        eprintln!("[helper] {what}");
+    }
 }
 
 #[cfg(windows)]
@@ -78,7 +96,7 @@ fn handle(request: &serde_json::Map<String, serde_json::Value>, parent_pid: u32)
         "windows" => Ok(json!({ "windows": desktop::list(parent_pid) })),
         "state" => Ok(json!({ "locked": desktop::locked(), "displayAsleep": watch::display_asleep(), "accessibility": true })),
         "raise" => {
-            let window = desktop::find(text("id"), number("pid").unwrap_or(0.0) as u32, text("title").unwrap_or(""))?;
+            let window = desktop::find(text("windowId"), number("pid").unwrap_or(0.0) as u32, text("title").unwrap_or(""))?;
             desktop::raise(window)?;
             Ok(json!({}))
         }
