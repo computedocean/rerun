@@ -209,6 +209,8 @@
     "opencodeNeedsUpdate": "OpenCode bu makinenin bir sonraki güncellemesiyle gelir. Biraz sonra tekrar deneyin.",
     "claudePlanTokenAsApiKey": "Bu bir Claude plan token'ı. Bunun yerine Claude Pro veya Max altına ekleyin.",
     "providerKeyRejected": "{provider} bu anahtarı reddetti. Eksiksiz kopyalandığını ve hâlâ etkin olduğunu kontrol edin.",
+    "openaiKeyNotRegional": "Bu anahtarın OpenAI projesinin {host} için veri yerleşimi yok. O bölgede bir proje oluşturup ondan bir anahtar kullanın ya da bölgesel uç noktayı kapatın.",
+    "openaiRegionNeedsUpdate": "Bölgesel OpenAI uç noktaları bu makinenin bir sonraki güncellemesiyle gelir. Biraz sonra tekrar deneyin.",
     "signInOtherProvider": "Bu giriş başka bir sağlayıcıya ait.",
     "adminOnlyAiProviders": "Yapay zeka sağlayıcılarını yalnızca bir yönetici yönetebilir",
     "trialToConnectModel": "Kendi modelinizi bağlamak için ücretsiz denemenizi başlatın.",

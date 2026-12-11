@@ -209,6 +209,8 @@
     "opencodeNeedsUpdate": "OpenCode יגיע בעדכון הבא של המכונה הזו. יש לנסות שוב בעוד זמן מה.",
     "claudePlanTokenAsApiKey": "זה טוקן של מינוי Claude. יש להוסיף אותו תחת Claude Pro או Max במקום.",
     "providerKeyRejected": "{provider} דחה את המפתח הזה. יש לוודא שהוא הועתק במלואו ושהוא עדיין פעיל.",
+    "openaiKeyNotRegional": "לפרויקט ה-OpenAI של המפתח הזה אין אחסון נתונים ב-{host}. יש ליצור פרויקט באזור הזה ולהשתמש במפתח שלו, או לכבות את נקודת הקצה האזורית.",
+    "openaiRegionNeedsUpdate": "נקודות קצה אזוריות של OpenAI יגיעו עם העדכון הבא של המכונה הזו. כדאי לנסות שוב בעוד זמן קצר.",
     "signInOtherProvider": "ההתחברות הזו שייכת לספק אחר.",
     "adminOnlyAiProviders": "רק מנהל יכול לנהל ספקי AI",
     "trialToConnectModel": "יש להתחיל את תקופת הניסיון החינמית כדי לחבר מודל משלך.",

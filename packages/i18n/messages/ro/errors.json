@@ -209,6 +209,8 @@
     "opencodeNeedsUpdate": "OpenCode sosește odată cu următoarea actualizare a acestei mașini. Încercați din nou puțin mai târziu.",
     "claudePlanTokenAsApiKey": "Acesta este un token de abonament Claude. Adăugați-l la Claude Pro sau Max.",
     "providerKeyRejected": "{provider} a refuzat această cheie. Verificați că a fost copiată integral și că este încă activă.",
+    "openaiKeyNotRegional": "Proiectul OpenAI al acestei chei nu are rezidența datelor pentru {host}. Creați un proiect în acea regiune și folosiți o cheie din el, sau dezactivați endpoint-ul regional.",
+    "openaiRegionNeedsUpdate": "Endpoint-urile regionale OpenAI vor fi disponibile la următoarea actualizare a acestei mașini. Încercați din nou peste puțin timp.",
     "signInOtherProvider": "Această conectare aparține altui furnizor.",
     "adminOnlyAiProviders": "Doar un administrator poate gestiona furnizorii AI",
     "trialToConnectModel": "Începeți perioada de probă gratuită pentru a vă conecta propriul model.",

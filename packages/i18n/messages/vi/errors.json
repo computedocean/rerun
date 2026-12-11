@@ -209,6 +209,8 @@
     "opencodeNeedsUpdate": "OpenCode sẽ có trong bản cập nhật tiếp theo của máy này. Vui lòng thử lại sau ít phút.",
     "claudePlanTokenAsApiKey": "Đây là token của gói Claude. Hãy thêm nó trong Claude Pro hoặc Max.",
     "providerKeyRejected": "{provider} đã từ chối khóa này. Hãy kiểm tra khóa đã được sao chép đầy đủ và vẫn còn hoạt động.",
+    "openaiKeyNotRegional": "Dự án OpenAI của khóa này không có lưu trú dữ liệu cho {host}. Hãy tạo một dự án ở khu vực đó và dùng khóa của dự án, hoặc tắt endpoint theo khu vực.",
+    "openaiRegionNeedsUpdate": "Endpoint theo khu vực của OpenAI sẽ có trong bản cập nhật tiếp theo của máy này. Vui lòng thử lại sau ít phút.",
     "signInOtherProvider": "Phiên đăng nhập này thuộc về một nhà cung cấp khác.",
     "adminOnlyAiProviders": "Chỉ quản trị viên mới có thể quản lý các nhà cung cấp AI",
     "trialToConnectModel": "Hãy bắt đầu dùng thử miễn phí để kết nối model của riêng bạn.",

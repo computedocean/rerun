@@ -209,6 +209,8 @@
     "opencodeNeedsUpdate": "OpenCode는 이 머신의 다음 업데이트에 추가돼요. 잠시 후 다시 시도하세요.",
     "claudePlanTokenAsApiKey": "Claude 요금제 토큰이에요. 대신 Claude Pro 또는 Max에 추가하세요.",
     "providerKeyRejected": "{provider} 쪽에서 이 키를 거부했어요. 전체를 복사했는지, 아직 유효한지 확인하세요.",
+    "openaiKeyNotRegional": "이 키의 OpenAI 프로젝트에는 {host}에 대한 데이터 레지던시가 없어요. 해당 리전에 프로젝트를 만들어 그 키를 사용하거나 리전 엔드포인트를 끄세요.",
+    "openaiRegionNeedsUpdate": "OpenAI 리전 엔드포인트는 이 머신의 다음 업데이트와 함께 제공돼요. 잠시 후 다시 시도하세요.",
     "signInOtherProvider": "다른 제공업체의 로그인이에요.",
     "adminOnlyAiProviders": "관리자만 AI 제공업체를 관리할 수 있어요",
     "trialToConnectModel": "내 모델을 연결하려면 무료 체험을 시작하세요.",

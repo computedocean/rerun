@@ -209,6 +209,8 @@
     "opencodeNeedsUpdate": "OpenCode 将随此机器的下次更新提供，请稍后重试。",
     "claudePlanTokenAsApiKey": "这是 Claude 订阅令牌。请将其添加到 Claude Pro 或 Max 下。",
     "providerKeyRejected": "{provider} 拒绝了此密钥。请检查是否完整复制且仍然有效。",
+    "openaiKeyNotRegional": "此密钥所属的 OpenAI 项目没有 {host} 的数据驻留。请在该区域创建项目并使用其中的密钥，或关闭区域端点。",
+    "openaiRegionNeedsUpdate": "OpenAI 区域端点将随这台机器的下一次更新提供。请稍后再试。",
     "signInOtherProvider": "此登录属于另一个提供商。",
     "adminOnlyAiProviders": "只有管理员可以管理 AI 提供商",
     "trialToConnectModel": "开始免费试用以连接您自己的模型。",

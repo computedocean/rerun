@@ -209,6 +209,8 @@
     "opencodeNeedsUpdate": "يصل OpenCode مع التحديث القادم لهذا الجهاز. أعد المحاولة بعد قليل.",
     "claudePlanTokenAsApiKey": "هذا رمز خطة Claude. أضفه ضمن Claude Pro أو Max بدلًا من ذلك.",
     "providerKeyRejected": "رفض {provider} هذا المفتاح. تحقق من نسخه بالكامل ومن أنه لا يزال نشطًا.",
+    "openaiKeyNotRegional": "لا يملك مشروع OpenAI الخاص بهذا المفتاح موقع تخزين بيانات في {host}. أنشئ مشروعًا في تلك المنطقة واستخدم مفتاحًا منه، أو أوقف نقطة النهاية الإقليمية.",
+    "openaiRegionNeedsUpdate": "تصل نقاط النهاية الإقليمية لـ OpenAI مع التحديث التالي لهذا الجهاز. حاول مرة أخرى بعد قليل.",
     "signInOtherProvider": "تسجيل الدخول هذا يخص مزوّدًا آخر.",
     "adminOnlyAiProviders": "لا يمكن إدارة مزوّدي الذكاء الاصطناعي إلا للمسؤول",
     "trialToConnectModel": "ابدأ تجربتك المجانية لربط نموذجك الخاص.",

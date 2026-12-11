@@ -209,6 +209,8 @@
     "opencodeNeedsUpdate": "OpenCode kommt mit dem nächsten Update dieser Maschine. Versuch es bald erneut.",
     "claudePlanTokenAsApiKey": "Das ist ein Token eines Claude-Tarifs. Füge es stattdessen unter Claude Pro oder Max hinzu.",
     "providerKeyRejected": "{provider} hat diesen Schlüssel abgelehnt. Prüfe, ob er vollständig kopiert wurde und noch aktiv ist.",
+    "openaiKeyNotRegional": "Das OpenAI-Projekt dieses Schlüssels hat keine Datenresidenz für {host}. Lege ein Projekt in dieser Region an und nutze einen Schlüssel daraus, oder schalte den regionalen Endpunkt aus.",
+    "openaiRegionNeedsUpdate": "Regionale OpenAI-Endpunkte kommen mit dem nächsten Update dieser Maschine. Versuche es in Kürze noch einmal.",
     "signInOtherProvider": "Diese Anmeldung gehört zu einem anderen Anbieter.",
     "adminOnlyAiProviders": "Nur ein Admin kann KI-Anbieter verwalten",
     "trialToConnectModel": "Starte deinen kostenlosen Test, um dein eigenes Modell zu verbinden.",

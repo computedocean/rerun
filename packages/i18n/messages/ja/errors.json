@@ -209,6 +209,8 @@
     "opencodeNeedsUpdate": "OpenCodeは、このマシンの次回のアップデートで利用可能になります。しばらくしてから再試行してください。",
     "claudePlanTokenAsApiKey": "これはClaudeプランのトークンです。代わりにClaude ProまたはMaxとして追加してください。",
     "providerKeyRejected": "{provider}がこのキーを拒否しました。キー全体がコピーされていて、まだ有効か確認してください。",
+    "openaiKeyNotRegional": "このキーのOpenAIプロジェクトには{host}のデータレジデンシーがありません。そのリージョンでプロジェクトを作成してそのキーを使うか、リージョンエンドポイントをオフにしてください。",
+    "openaiRegionNeedsUpdate": "OpenAIのリージョンエンドポイントは、このマシンの次回のアップデートで利用可能になります。しばらくしてから再試行してください。",
     "signInOtherProvider": "このサインインは別のプロバイダーのものです。",
     "adminOnlyAiProviders": "AIプロバイダーを管理できるのは管理者のみです",
     "trialToConnectModel": "独自のモデルを接続するには、無料トライアルを開始してください。",

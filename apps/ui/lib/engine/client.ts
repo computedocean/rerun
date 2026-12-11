@@ -32,6 +32,7 @@ export {
     supportsMessageEdit,
     supportsMessagePaging,
     supportsOpencode,
+    supportsOpenaiBaseUrl,
     supportsRemoteComputers,
     supportsScheduleRename,
     supportsScheduleWeeks,

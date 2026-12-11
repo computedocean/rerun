@@ -209,6 +209,8 @@
     "opencodeNeedsUpdate": "OpenCode arrive avec la prochaine mise à jour de cette machine. Réessayez un peu plus tard.",
     "claudePlanTokenAsApiKey": "Ceci est un jeton d'abonnement Claude. Ajoutez-le plutôt sous Claude Pro ou Max.",
     "providerKeyRejected": "{provider} a refusé cette clé. Vérifiez qu'elle a été copiée en entier et qu'elle est toujours active.",
+    "openaiKeyNotRegional": "Le projet OpenAI de cette clé n'a pas de résidence des données pour {host}. Créez un projet dans cette région et utilisez une de ses clés, ou désactivez l'endpoint régional.",
+    "openaiRegionNeedsUpdate": "Les endpoints régionaux d'OpenAI arrivent avec la prochaine mise à jour de cette machine. Réessayez dans un moment.",
     "signInOtherProvider": "Cette connexion appartient à un autre fournisseur.",
     "adminOnlyAiProviders": "Seul un admin peut gérer les fournisseurs d'IA",
     "trialToConnectModel": "Démarrez votre essai gratuit pour connecter votre propre modèle.",
